@@ -1,0 +1,311 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth; /* ✅ smooth scrolling */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* 🎆 Scrollable Surprise Page */
+body.surprise-page {
+  background: radial-gradient(circle at top, #1e1e2f, #000);
+  color: #fff;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  overflow-y: auto;
+  min-height: 250vh;     /* ✅ more scrolling */
+  padding-bottom: 120px;
+}
+
+/* 🌌 Stars Background */
+#stars, #stars2, #stars3 {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: transparent;
+  z-index: -3;
+}
+#stars {
+  background: url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat;
+  animation: moveStars 200s linear infinite;
+}
+#stars2 {
+  background: url('https://www.script-tutorials.com/demos/360/images/stars2.png') repeat;
+  animation: moveStars 400s linear infinite;
+}
+#stars3 {
+  background: url('https://www.script-tutorials.com/demos/360/images/stars3.png') repeat;
+  animation: moveStars 600s linear infinite;
+}
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* 🎞️ Slider */
+.slider-container {
+  width: 90%; max-width: 520px;
+  margin: 50px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.8);
+}
+.slide { display: none; }
+.slide img { width: 100%; border-radius: 20px; }
+.fade { animation: fadeEffect 1.2s ease-in-out; }
+@keyframes fadeEffect { from {opacity: 0.3;} to {opacity: 1;} }
+.dots { margin: 12px 0; }
+.dot {
+  height: 12px; width: 12px;
+  margin: 0 5px;
+  background: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.dot:hover { background: #ff66cc; }
+.active-dot { background: #ff4081; }
+
+/* ✍️ Birthday message */
+.birthday-message {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff4081;
+  margin-top: 25px;
+  animation: neonGlow 2s infinite alternate;
+}
+@keyframes neonGlow {
+  from { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff1a8c; }
+  to { text-shadow: 0 0 20px #ff66cc, 0 0 40px #ff3399; }
+}
+
+/* 🎂 Cake */
+.cake-container { margin: 50px auto; }
+.cake { width: 200px; animation: glowCake 2s infinite alternate; }
+@keyframes glowCake {
+  from { filter: drop-shadow(0 0 10px orange); }
+  to   { filter: drop-shadow(0 0 25px gold); }
+}
+
+/* 🎁 Surprise Button */
+.surprise-btn {
+  margin: 40px auto;
+  padding: 14px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4d6d, #ff66cc);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(255,0,100,0.6);
+}
+.surprise-btn:hover {
+  transform: scale(1.1);
+  background: linear-gradient(45deg, #e63950, #ff4081);
+}
+.hidden {
+  display: none;
+  font-size: 22px;
+  color: yellow;
+  margin-top: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+/* 🎶 Music Button */
+.music-btn {
+  margin-top: 20px;
+  font-size: 1rem;
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.music-btn:hover { background: #444; }
+
+/* 🎈 Balloons */
+.balloon {
+  position: fixed;
+  bottom: -100px;
+  width: 35px; height: 45px;
+  border-radius: 50%;
+  animation: floatUp 9s linear forwards;
+  opacity: 0.85;
+  z-index: -1;
+}
+@keyframes floatUp {
+  from { transform: translateY(0); opacity:1; }
+  to   { transform: translateY(-120vh); opacity:0; }
+}
+
+/* ❤️ Hearts */
+.heart {
+  position: fixed;
+  bottom: -30px;
+  width: 20px; height: 20px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: floatUp 7s ease-in forwards;
+  z-index: -1;
+}
+.heart::before, .heart::after {
+  content: "";
+  position: absolute;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: pink;
+}
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+/* ✨ Floating text effect */
+.floating-text {
+  font-size: 2rem;
+  color: #ffcc00;
+  animation: float 4s ease-in-out infinite alternate, neonGlow 2s infinite alternate;
+}
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20px); }
+}
+
+/* 🎆 Canvas Fireworks */
+canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* 🎁 Gift Reveal */
+.gift-container { margin: 60px auto; }
+.hidden.show {
+  display: block;
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  animation: fadeIn 2s ease-in-out forwards, neonGlow 2s infinite alternate;
+}
+.glowing-text {
+  font-size: 2rem;
+  color: #ff4081;
+  animation: neonGlow 2s infinite alternate;
+}
+.gift-img {
+  width: 180px;
+  margin: 20px auto;
+  display: block;
+  animation: bounce 2s infinite;
+}
+.wish-text {
+  font-size: 1.3rem;
+  color: #fffacd;
+  animation: fadeIn 3s ease-in-out;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 🎂 Candle flames */
+.flames {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+.flame {
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(ellipse at center, yellow 0%, orange 70%, transparent 100%);
+  border-radius: 50%;
+  animation: flicker 0.2s infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scaleY(1) translateY(0); opacity: 0.9; }
+  to   { transform: scaleY(1.2) translateY(-3px); opacity: 0.6; }
+}
+
+/* 🎉 Confetti */
+#confettiCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ✨ Cursor sparkles */
+.sparkle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, gold, transparent);
+  pointer-events: none;
+  animation: sparkleFade 1.2s forwards;
+}
+@keyframes sparkleFade {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(2); }
+}
+.gift-btn {
+  background: #ff4081;
+  color: white;
+  font-size: 1.2rem;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.gift-btn:hover {
+  transform: scale(1.1);
+  background: #e91e63;
+}
+#cakePopup {
+  display: none; /* hidden until button is clicked */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 1000;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* optional animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+#cakePopup img {
+  max-width: 200px;
+  display: block;
+  margin: 0 auto;
+}

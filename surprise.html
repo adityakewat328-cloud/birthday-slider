@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise 🎉</title>
+  <link rel="stylesheet" href="surprise.css" />
+</head>
+<body class="surprise-page">
+<div style="text-align:center; margin:20px 0; z-index:9999;">
+  <button id="playMusicBtn" 
+          style="padding:10px 20px; font-size:16px; border:none; border-radius:8px; 
+                 background-color:#ffcc00; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.3);">
+    ▶ Play Music
+  </button>
+</div>
+
+<audio id="bg-music" src="hbd.mp3" loop></audio>
+<canvas id="confettiCanvas"></canvas>
+<!-- Your other HTML elements like slides, dots, giftBtn, etc. -->
+
+
+  <!-- Slider -->
+  <div class="slider-container">
+    <div class="slide fade active-slide"><img src="images/image1.jpg" alt="Memory 1"></div>
+    <div class="slide fade"><img src="images/image2.jpg" alt="Memory 2"></div>
+    <div class="slide fade"><img src="images/image3.jpg" alt="Memory 3"></div>
+    <div class="slide fade"><img src="images/image4.jpg" alt="Memory 2"></div>
+    <div class="slide fade"><img src="images/image5.jpg" alt="Memory 3"></div>
+    <div class="slide fade"><img src="images/image6.jpg" alt="Memory 2"></div>
+    <div class="slide fade"><img src="images/image7.jpg" alt="Memory 3"></div>
+  </div>
+  <div class="dots">
+  <span class="dot active-dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+  <span class="dot" onclick="currentSlide(6)"></span>
+  <span class="dot" onclick="currentSlide(7)"></span>
+</div>
+
+
+  <!-- Greeting -->
+  <h1 class="glow-text">🎂 Happy Birthday 🎂</h1>
+  <div id="birthdayMessage" class="birthday-message"></div>
+
+  <!-- Cake with candle flames -->
+  <div class="Cake">
+    <img src="images/cake.jpg" alt="Cake" />
+    <div class="flames">
+      <div class="flame"></div>
+      <div class="flame"></div>
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <!-- Gift Button -->
+  <button id="giftBtn" class="gift-btn">🎁 Open Gift</button>
+  <div id="giftContent" class="hidden">
+    <h2 id="surpriseText"></h2>
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+  <!-- Balloons, Hearts, Stars -->
+  <div id="balloons"></div>
+  <div id="hearts"></div>
+  <div id="stars"></div>
+  <div id="confetti"></div>
+
+
+  <script src="surprise.js"></script>
+</body>
+</html>
